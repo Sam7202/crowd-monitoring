@@ -1,0 +1,5 @@
+# 一律用 Linux 換行,Windows 上 clone 的 shell 腳本才能在容器裡執行
+* text=auto eol=lf
+*.pdf binary
+*.png binary
+*.jpg binary

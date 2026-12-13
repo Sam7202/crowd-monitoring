@@ -1,0 +1,162 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1120" width="1600" height="1120" font-family="'Noto Sans TC','PingFang TC','Microsoft JhengHei',Arial,sans-serif">
+  <defs>
+    <marker id="arw" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0 0L10 5L0 10z" fill="#5A5F5B"/>
+    </marker>
+  </defs>
+  <rect width="1600" height="1120" fill="#FFFFFF"/>
+
+  <text x="80" y="52" font-size="30" font-weight="700" fill="#1C1C1C">第一階段系統架構(合併版):Hao 資料集重播 → 即時監控平台</text>
+  <text x="80" y="86" font-size="19" fill="#535953">顏色 = 負責的組員。A 近期沒空,B、C 先做:Hao 資料重播由 B 先寫簡易版,A 回來後接手,再接上 sniffer</text>
+
+  <!-- C: Kafka bus -->
+  <rect x="500" y="120" width="240" height="650" rx="10" fill="#F6E5D8" stroke="#B4561C" stroke-width="2.5"/>
+  <text x="620" y="156" font-size="24" font-weight="700" fill="#1C1C1C" text-anchor="middle">Kafka</text>
+  <text x="620" y="182" font-size="18" fill="#4A4A4A" text-anchor="middle">(C 管理 broker)</text>
+  <g font-size="18" fill="#1C1C1C" text-anchor="middle">
+    <rect x="515" y="205" width="210" height="44" rx="6" fill="#FFFFFF" stroke="#B4561C" stroke-width="1.8"/>
+    <text x="620" y="234">probe.raw</text>
+    <rect x="515" y="261" width="210" height="44" rx="6" fill="#FFFFFF" stroke="#B4561C" stroke-width="1.8"/>
+    <text x="620" y="290">location.observations</text>
+    <rect x="515" y="317" width="210" height="44" rx="6" fill="#FFFFFF" stroke="#B4561C" stroke-width="1.8"/>
+    <text x="620" y="346">device.status</text>
+    <rect x="515" y="373" width="210" height="44" rx="6" fill="#FFFFFF" stroke="#B4561C" stroke-width="1.8"/>
+    <text x="620" y="402">crowd.metrics</text>
+    <rect x="515" y="429" width="210" height="44" rx="6" fill="#FFFFFF" stroke="#B4561C" stroke-width="1.8"/>
+    <text x="620" y="458">crowd.predictions</text>
+    <rect x="515" y="485" width="210" height="44" rx="6" fill="#FFFFFF" stroke="#9AA09B" stroke-width="1.8" stroke-dasharray="6 5"/>
+    <text x="620" y="514" fill="#6A6F6B">csi.raw(未來)</text>
+  </g>
+
+  <!-- C: PostgreSQL container -->
+  <rect x="1220" y="540" width="300" height="260" rx="10" fill="#F6E5D8" stroke="#B4561C" stroke-width="2.5"/>
+  <text x="1370" y="572" font-size="22" font-weight="700" fill="#1C1C1C" text-anchor="middle">PostgreSQL(C 架設)</text>
+  <rect x="1240" y="590" width="260" height="70" rx="8" fill="#E3ECF5" stroke="#2F5D8A" stroke-width="2"/>
+  <text x="1370" y="618" font-size="20" font-weight="700" fill="#1C1C1C" text-anchor="middle">analytics schema(B)</text>
+  <text x="1370" y="646" font-size="18" fill="#4A4A4A" text-anchor="middle">人數、預測、誤差</text>
+  <rect x="1240" y="710" width="260" height="70" rx="8" fill="#FBF1E8" stroke="#B4561C" stroke-width="2"/>
+  <text x="1370" y="738" font-size="20" font-weight="700" fill="#1C1C1C" text-anchor="middle">platform schema(C)</text>
+  <text x="1370" y="766" font-size="18" fill="#4A4A4A" text-anchor="middle">區域、設備、告警</text>
+
+  <!-- connectors -->
+  <g fill="none" stroke="#5A5F5B" stroke-width="2.5">
+    <path d="M440 190 H496" marker-end="url(#arw)"/>
+    <path d="M440 355 H496" marker-end="url(#arw)"/>
+    <path d="M440 520 H496" marker-end="url(#arw)"/>
+    <path d="M745 185 H796" marker-start="url(#arw)" marker-end="url(#arw)"/>
+    <path d="M745 350 H796" marker-start="url(#arw)" marker-end="url(#arw)"/>
+    <path d="M745 505 H796" marker-start="url(#arw)" marker-end="url(#arw)"/>
+    <path d="M740 625 H796" marker-end="url(#arw)"/>
+    <path d="M740 745 H796" marker-end="url(#arw)"/>
+    <path d="M1160 625 H1236" marker-end="url(#arw)"/>
+    <path d="M1160 745 H1236" marker-end="url(#arw)"/>
+    <path d="M1370 800 V836" marker-end="url(#arw)"/>
+    <path d="M1220 885 H1164" marker-end="url(#arw)"/>
+  </g>
+  <path d="M440 655 H496" fill="none" stroke="#9AA09B" stroke-width="2.5" stroke-dasharray="8 6" marker-end="url(#arw)"/>
+
+  <!-- A: Hao dataset replay -->
+  <rect x="80" y="120" width="360" height="140" rx="10" fill="#EEF0DC" stroke="#838A2D" stroke-width="2.5"/>
+  <text x="260" y="154" font-size="24" font-weight="700" fill="#1C1C1C" text-anchor="middle">Hao 資料集重播</text>
+  <text x="260" y="184" font-size="20" fill="#4A4A4A" text-anchor="middle">WiDATC / WiATC,逐秒送出位置</text>
+  <text x="260" y="210" font-size="20" fill="#4A4A4A" text-anchor="middle">→ location.observations</text>
+  <text x="260" y="242" font-size="17" font-weight="700" fill="#2F5D8A" text-anchor="middle">近期由 B 先寫簡易版</text>
+
+  <!-- A: Pi sniffer -->
+  <rect x="80" y="285" width="360" height="140" rx="10" fill="#EEF0DC" stroke="#838A2D" stroke-width="2.5"/>
+  <text x="260" y="319" font-size="24" font-weight="700" fill="#1C1C1C" text-anchor="middle">Pi sniffer 邊緣服務</text>
+  <text x="260" y="349" font-size="20" fill="#4A4A4A" text-anchor="middle">收 probe、合併 burst、加鹽雜湊</text>
+  <text x="260" y="375" font-size="20" fill="#4A4A4A" text-anchor="middle">→ probe.raw</text>
+  <text x="260" y="407" font-size="17" fill="#6A6F6B" text-anchor="middle">A 有空再做</text>
+
+  <!-- A: device management -->
+  <rect x="80" y="450" width="360" height="140" rx="10" fill="#EEF0DC" stroke="#838A2D" stroke-width="2.5"/>
+  <text x="260" y="484" font-size="24" font-weight="700" fill="#1C1C1C" text-anchor="middle">設備管理</text>
+  <text x="260" y="514" font-size="20" fill="#4A4A4A" text-anchor="middle">Ansible 部署、心跳監控</text>
+  <text x="260" y="540" font-size="20" fill="#4A4A4A" text-anchor="middle">→ device.status</text>
+  <text x="260" y="572" font-size="17" fill="#6A6F6B" text-anchor="middle">A 有空再做</text>
+
+  <!-- later: CSI -->
+  <rect x="80" y="615" width="360" height="80" rx="10" fill="#FFFFFF" stroke="#9AA09B" stroke-width="2.5" stroke-dasharray="8 6"/>
+  <text x="260" y="648" font-size="22" font-weight="700" fill="#6A6F6B" text-anchor="middle">之後:CSI 收集</text>
+  <text x="260" y="676" font-size="19" fill="#6A6F6B" text-anchor="middle">先擱置 → csi.raw</text>
+
+  <!-- shared: acceptance & tests -->
+  <rect x="80" y="730" width="360" height="180" rx="10" fill="#F1F1EF" stroke="#8A8F8B" stroke-width="2.5"/>
+  <text x="260" y="764" font-size="24" font-weight="700" fill="#1C1C1C" text-anchor="middle">驗收與測試(共同)</text>
+  <text x="260" y="796" font-size="20" fill="#4A4A4A" text-anchor="middle">密度誤差 MAE(對真值)</text>
+  <text x="260" y="824" font-size="20" fill="#4A4A4A" text-anchor="middle">端到端延遲 P95、吞吐量</text>
+  <text x="260" y="852" font-size="20" fill="#4A4A4A" text-anchor="middle">故障恢復、重播去重</text>
+  <text x="260" y="880" font-size="20" fill="#4A4A4A" text-anchor="middle">校園實測:錄影數人</text>
+
+  <!-- B: RSSI zoning -->
+  <rect x="800" y="120" width="360" height="130" rx="10" fill="#E3ECF5" stroke="#2F5D8A" stroke-width="2.5"/>
+  <text x="980" y="154" font-size="24" font-weight="700" fill="#1C1C1C" text-anchor="middle">RSSI 歸區</text>
+  <text x="980" y="184" font-size="20" fill="#4A4A4A" text-anchor="middle">讀 probe.raw,分到十公尺級區域</text>
+  <text x="980" y="210" font-size="20" fill="#4A4A4A" text-anchor="middle">→ location.observations</text>
+  <text x="980" y="238" font-size="17" fill="#6A6F6B" text-anchor="middle">sniffer 接上後才需要</text>
+
+  <!-- B: density service -->
+  <rect x="800" y="270" width="360" height="160" rx="10" fill="#E3ECF5" stroke="#2F5D8A" stroke-width="2.5"/>
+  <text x="980" y="304" font-size="24" font-weight="700" fill="#1C1C1C" text-anchor="middle">密度服務(串流)</text>
+  <text x="980" y="334" font-size="20" fill="#4A4A4A" text-anchor="middle">讀 location.observations</text>
+  <text x="980" y="360" font-size="20" fill="#4A4A4A" text-anchor="middle">baseline → RateCount、校正</text>
+  <text x="980" y="386" font-size="20" fill="#4A4A4A" text-anchor="middle">平均速度(選配)</text>
+  <text x="980" y="412" font-size="20" fill="#4A4A4A" text-anchor="middle">→ crowd.metrics</text>
+
+  <!-- B: forecasting -->
+  <rect x="800" y="450" width="360" height="110" rx="10" fill="#E3ECF5" stroke="#2F5D8A" stroke-width="2.5"/>
+  <text x="980" y="484" font-size="24" font-weight="700" fill="#1C1C1C" text-anchor="middle">預測模型</text>
+  <text x="980" y="514" font-size="20" fill="#4A4A4A" text-anchor="middle">讀 crowd.metrics,LSTM / ARIMA</text>
+  <text x="980" y="540" font-size="20" fill="#4A4A4A" text-anchor="middle">→ crowd.predictions</text>
+
+  <!-- B: analytics writer -->
+  <rect x="800" y="580" width="360" height="90" rx="10" fill="#E3ECF5" stroke="#2F5D8A" stroke-width="2.5"/>
+  <text x="980" y="614" font-size="24" font-weight="700" fill="#1C1C1C" text-anchor="middle">分析結果寫入</text>
+  <text x="980" y="644" font-size="20" fill="#4A4A4A" text-anchor="middle">讀人數和預測,存進 analytics</text>
+
+  <!-- C: risk engine -->
+  <rect x="800" y="690" width="360" height="110" rx="10" fill="#F6E5D8" stroke="#B4561C" stroke-width="2.5"/>
+  <text x="980" y="724" font-size="24" font-weight="700" fill="#1C1C1C" text-anchor="middle">風險引擎</text>
+  <text x="980" y="754" font-size="20" fill="#4A4A4A" text-anchor="middle">讀人數、預測、設備狀態</text>
+  <text x="980" y="780" font-size="20" fill="#4A4A4A" text-anchor="middle">黃燈:密度快速上升、預測超標</text>
+
+  <!-- shared: message contract -->
+  <rect x="1220" y="120" width="300" height="180" rx="10" fill="#F1F1EF" stroke="#8A8F8B" stroke-width="2.5"/>
+  <text x="1370" y="154" font-size="22" font-weight="700" fill="#1C1C1C" text-anchor="middle">共同約定:訊息格式</text>
+  <text x="1370" y="186" font-size="19" fill="#4A4A4A" text-anchor="middle">event_id、scenario_id</text>
+  <text x="1370" y="212" font-size="19" fill="#4A4A4A" text-anchor="middle">source_type(模擬 / 實測)</text>
+  <text x="1370" y="238" font-size="19" fill="#4A4A4A" text-anchor="middle">event_time、zone_id</text>
+  <text x="1370" y="264" font-size="19" fill="#4A4A4A" text-anchor="middle">時間窗、單位、版本</text>
+
+  <!-- C: API -->
+  <rect x="1220" y="840" width="300" height="90" rx="10" fill="#F6E5D8" stroke="#B4561C" stroke-width="2.5"/>
+  <text x="1370" y="874" font-size="24" font-weight="700" fill="#1C1C1C" text-anchor="middle">API + WebSocket</text>
+  <text x="1370" y="904" font-size="20" fill="#4A4A4A" text-anchor="middle">即時與歷史查詢</text>
+
+  <!-- C: dashboard -->
+  <rect x="800" y="840" width="360" height="90" rx="10" fill="#F6E5D8" stroke="#B4561C" stroke-width="2.5"/>
+  <text x="980" y="874" font-size="24" font-weight="700" fill="#1C1C1C" text-anchor="middle">React 儀表板</text>
+  <text x="980" y="904" font-size="20" fill="#4A4A4A" text-anchor="middle">人數、熱力圖、告警、設備狀態</text>
+
+  <!-- C: CI/CD -->
+  <rect x="80" y="960" width="1440" height="70" rx="10" fill="#F6E5D8" stroke="#B4561C" stroke-width="2.5"/>
+  <text x="800" y="992" font-size="24" font-weight="700" fill="#1C1C1C" text-anchor="middle">CI/CD 與部署(C 主導,支撐所有服務)</text>
+  <text x="800" y="1018" font-size="20" fill="#4A4A4A" text-anchor="middle">Docker Compose、GitHub Actions 自動測試與建映像檔;K8s 選配</text>
+
+  <!-- legend -->
+  <g font-size="20" fill="#1C1C1C">
+    <rect x="80" y="1066" width="24" height="24" rx="4" fill="#EEF0DC" stroke="#838A2D" stroke-width="2"/>
+    <text x="114" y="1086">A 邊緣端(近期沒空)</text>
+    <rect x="380" y="1066" width="24" height="24" rx="4" fill="#E3ECF5" stroke="#2F5D8A" stroke-width="2"/>
+    <text x="414" y="1086">B 資料後端</text>
+    <rect x="580" y="1066" width="24" height="24" rx="4" fill="#F6E5D8" stroke="#B4561C" stroke-width="2"/>
+    <text x="614" y="1086">C 平台後端</text>
+    <rect x="780" y="1066" width="24" height="24" rx="4" fill="#F1F1EF" stroke="#8A8F8B" stroke-width="2"/>
+    <text x="814" y="1086">共同</text>
+    <rect x="900" y="1066" width="24" height="24" rx="4" fill="#FFFFFF" stroke="#9AA09B" stroke-width="2" stroke-dasharray="5 4"/>
+    <text x="934" y="1086">之後再做</text>
+    <path d="M1070 1078 H1130" fill="none" stroke="#5A5F5B" stroke-width="2.5" marker-start="url(#arw)" marker-end="url(#arw)"/>
+    <text x="1144" y="1086">從 Kafka 讀取,結果再寫回 Kafka</text>
+  </g>
+</svg>

@@ -1,0 +1,9 @@
+# 改這些「共同」路徑的 PR,需要另一位 code owner review(作者不能自己核准)。
+# 各自負責的資料夾(b-data/、c-platform/ 等)不列在這裡:
+# 只有一位 owner 的路徑,作者自己的 PR 會卡住沒人能核准。分工靠 AGENTS.md 和 PR 習慣維持。
+
+/contracts/              @Edison1019 @Sam7202
+/docs/                   @Edison1019 @Sam7202
+/AGENTS.md               @Edison1019 @Sam7202
+/CLAUDE.md               @Edison1019 @Sam7202
+/.github/CODEOWNERS      @Edison1019 @Sam7202

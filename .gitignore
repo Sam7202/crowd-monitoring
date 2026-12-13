@@ -1,0 +1,24 @@
+# 資料(太大,而且 Hao 資料集沒有標授權,不要散布)
+data/
+*.mat
+*.parquet
+
+# 密碼與本機設定
+.env
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+.pytest_cache/
+
+# Node / 前端
+node_modules/
+dist/
+
+# 系統與編輯器
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.log
