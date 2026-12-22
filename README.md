@@ -16,13 +16,70 @@
 
 ## 開始
 
+需要 Docker 和 Docker Compose:
+
+- Mac:[Colima](https://github.com/abiosoft/colima)(`brew install colima docker docker-compose`,再 `colima start`)或 Docker Desktop
+- Windows:WSL 2 + Docker Desktop,repo clone 到 WSL 的 Ubuntu 裡(放 Windows 資料夾會很慢)
+
 ```bash
-git clone <repo 網址>
+git clone https://github.com/Sam7202/crowd-monitoring.git
 cd crowd-monitoring
-cp .env.example .env   # 再依自己的機器修改
+cp .env.example .env               # 自己的電腦用預設值就能跑;實驗室那台要改 IP 和密碼
+docker compose up -d               # 啟動 Kafka、PostgreSQL,並建好 topic、DB 帳號
+sh c-platform/infra/check.sh       # 檢查 topic、DB 權限,全部 ok 才算起來了
 ```
 
-`docker compose up` 的說明等 compose 完成後補上。
+目前 compose 裡只有 Kafka 和 PostgreSQL,B、C 的服務之後會陸續加進來。
+
+### 連線位址
+
+| 連什麼 | 程式跑在同一台電腦 | 程式跑在 compose 的容器裡 | 從別台電腦連實驗室那台 |
+|---|---|---|---|
+| Kafka | `127.0.0.1:9092` | `kafka:19092` | `<實驗室 IP>:9094` |
+| PostgreSQL | `127.0.0.1:5432` | `postgres:5432` | `<實驗室 IP>:5432` |
+
+- 用 `127.0.0.1`,不要用 `localhost`:Mac 的 `localhost` 會先試 IPv6,Kafka client 的 log 會一直出現 Connection refused。
+- DB 名稱 `crowd`。B 用 `b_writer`,C 用 `c_app`,密碼在 `.env`。
+- 程式裡的位址一律從環境變數讀(見 [AGENTS.md](AGENTS.md)),不要寫死。
+- 從自己電腦連 Kafka 的檢查(送一筆、收一筆):
+
+  ```bash
+  pip install -r c-platform/infra/requirements.txt
+  python c-platform/infra/check_kafka.py                    # 同一台電腦
+  python c-platform/infra/check_kafka.py <實驗室 IP>:9094   # 從別台電腦
+  ```
+
+### Topic 與 DB 帳號
+
+| topic | partition | 保留 |
+|---|---|---|
+| `location.observations` | 1 | 7 天 |
+| `crowd.metrics` | 3 | 7 天 |
+| `crowd.predictions` | 3 | 7 天 |
+
+Kafka 關掉了自動建 topic:topic 名稱打錯會直接報錯。
+
+| 帳號 | 擁有 | 其他權限 |
+|---|---|---|
+| `b_writer` | `analytics`(B 自己建表、View、索引) | 不能碰 `platform` |
+| `c_app` | `platform` | `analytics` 只能讀 B 開放的 View |
+
+**B 建好 View 後要開放給 C**,不然 C 讀不到:
+
+```sql
+GRANT SELECT ON analytics.v_crowd_history, analytics.v_predictions TO c_app;
+```
+
+### 常用指令
+
+```bash
+docker compose ps                  # 看各服務狀態
+docker compose logs -f kafka       # 看某個服務的 log
+docker compose down                # 停掉(資料保留)
+docker compose down -v             # 停掉並清空 Kafka 和 DB 的資料
+```
+
+DB 帳號和 schema 只在第一次啟動(資料是空的)時建立。改了 `c-platform/infra/postgres/init/` 裡的腳本,要 `docker compose down -v` 再啟動才會生效。
 
 ## 資料集
 
